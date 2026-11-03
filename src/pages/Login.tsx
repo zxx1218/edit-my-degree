@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import {
@@ -24,10 +24,38 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Info, MessageSquare, Send, ChevronLeft, ChevronRight, AlertCircle } from "lucide-react";
+import { Info, MessageSquare, Send, ChevronLeft, ChevronRight, AlertCircle, RefreshCw } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { loginUser, changePassword, resetPassword, getMessages, addMessage, createSignedRequestOptions, fetchWithBlacklistCheck, type Message } from "@/lib/api";
+
+const generateMathCaptcha = () => {
+  let num1 = Math.floor(Math.random() * 10) + 1;
+  let num2 = Math.floor(Math.random() * 10) + 1;
+  const operators = ["+", "-", "×"];
+  const operator = operators[Math.floor(Math.random() * operators.length)];
+
+  if (operator === "-" && num1 < num2) {
+    [num1, num2] = [num2, num1];
+  }
+
+  let answer: number;
+  switch (operator) {
+    case "+":
+      answer = num1 + num2;
+      break;
+    case "-":
+      answer = num1 - num2;
+      break;
+    case "×":
+      answer = num1 * num2;
+      break;
+    default:
+      answer = num1 + num2;
+  }
+
+  return { question: `${num1} ${operator} ${num2} = ?`, answer };
+};
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -69,7 +97,14 @@ const Login = () => {
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [newMessage, setNewMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+  const [captcha, setCaptcha] = useState(generateMathCaptcha);
   const pageSize = 3; // 每页显示3条留言
+
+  const refreshCaptcha = useCallback(() => {
+    setCaptcha(generateMathCaptcha());
+    setCaptchaAnswer("");
+  }, []);
 
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -125,6 +160,12 @@ const Login = () => {
       return;
     }
 
+    if (parseInt(captchaAnswer) !== captcha.answer) {
+      toast.error("验证码错误，请重新输入");
+      refreshCaptcha();
+      return;
+    }
+
     if (newMessage.length > 500) {
       toast.error("留言内容不能超过500个字符");
       return;
@@ -148,6 +189,7 @@ const Login = () => {
       if (response.success) {
         toast.success("留言成功");
         setNewMessage("");
+        refreshCaptcha();
         // 刷新第一页的留言
         await fetchMessages(1);
       } else {
@@ -1235,6 +1277,25 @@ const Login = () => {
                     rows={3}
                     className="resize-none focus-visible:ring-primary/20"
                   />
+                  <div className="space-y-2">
+                    <Label htmlFor="message-captcha">验证码</Label>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 flex items-center gap-2">
+                        <span className="text-lg font-medium text-foreground whitespace-nowrap">{captcha.question}</span>
+                        <Input
+                          id="message-captcha"
+                          type="number"
+                          placeholder="请输入答案"
+                          value={captchaAnswer}
+                          onChange={(e) => setCaptchaAnswer(e.target.value)}
+                          className="flex-1"
+                        />
+                      </div>
+                      <Button type="button" variant="outline" size="icon" onClick={refreshCaptcha} className="flex-shrink-0">
+                        <RefreshCw className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
                   <div className="flex items-center justify-between">
                     <span className={`text-xs ${newMessage.length >= 450 ? 'text-orange-500 font-medium' : 'text-muted-foreground'}`}>
                       {newMessage.length}/500
