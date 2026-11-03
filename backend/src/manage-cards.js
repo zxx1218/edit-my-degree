@@ -1,12 +1,13 @@
 let dbInstance = null;
 
 // 添加初始化方法
-const initialize = (db) => {
+const initialize = async (db) => {
   dbInstance = db;
   
-  // 初始化 Bark 通知模块
+  // 初始化 Bark 通知模块（必须先设置数据库再初始化）
   const barkNotifier = require('./bark-notifier');
-  barkNotifier.initialize();
+  barkNotifier.setDatabase(db);
+  await barkNotifier.initialize();
 };
 
 const { v4: uuidv4 } = require('uuid');
@@ -476,30 +477,29 @@ const manageCards = (db) => async (req, res) => {
           }
           
           // 发送 Bark 通知（异步执行，不阻塞响应）
-          setTimeout(() => {
-            const barkNotifier = require('./bark-notifier');
-            if (barkNotifier.isEnabled()) {
-              // 使用通知模板生成通知内容
-              const notification = getRechargeNotification({
-                username,
-                cardType: cardInfo.type,
-                cardValues: cardInfo.values,
-                remainingLogins: loginRemaining,
-                remainingPdfLimit: pdfRemaining,
-                timestamp: new Date().toLocaleString('zh-CN')
-              });
+          const barkNotifier = require('./bark-notifier');
+          if (barkNotifier.isEnabled()) {
+            const notification = getRechargeNotification({
+              username,
+              cardType: cardInfo.type,
+              cardValues: cardInfo.values,
+              remainingLogins: loginRemaining,
+              remainingPdfLimit: pdfRemaining,
+              timestamp: new Date().toLocaleString('zh-CN')
+            });
 
-              barkNotifier.sendNotification(notification).then(result => {
-                if (result.success) {
-                  console.info(`[Bark通知] 充值通知已发送 - 用户: ${username}, 类型: ${cardInfo.type}`);
-                } else {
-                  console.error(`[Bark通知] 充值通知发送失败 - 用户: ${username}, 错误: ${result.error}`);
-                }
-              }).catch(err => {
-                console.error('[Bark通知] 通知发送异常:', err.message);
-              });
-            }
-          }, 0);
+            barkNotifier.sendNotification(notification).then(result => {
+              if (result.success) {
+                console.info(`[Bark通知] 充值通知已发送 - 用户: ${username}, 类型: ${cardInfo.type}, 面值: ${cardInfo.values}`);
+              } else {
+                console.error(`[Bark通知] 充值通知发送失败 - 用户: ${username}, 类型: ${cardInfo.type}, 错误: ${result.error}`);
+              }
+            }).catch(err => {
+              console.error('[Bark通知] 通知发送异常:', err.message);
+            });
+          } else {
+            console.warn(`[Bark通知] 通知功能未启用，跳过充值通知 - 用户: ${username}, 类型: ${cardInfo.type}`);
+          }
           
           return res.json({
             success: true,

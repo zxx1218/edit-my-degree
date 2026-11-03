@@ -51,7 +51,7 @@ function initialize(db) {
     const ipAddress = getClientIp(req);
     
     try {
-      // 【新增】检查IP是否在黑名单中
+      // 检查IP是否在黑名单中
       const blacklisted = await isIpBlacklisted(ipAddress);
       if (blacklisted) {
         console.warn(`[安全防护] 黑名单IP尝试留言 - IP: ${ipAddress}, 用户: ${req.body?.username || '未知'}`);
@@ -90,7 +90,24 @@ function initialize(db) {
         });
       }
       
-      // 【新增】检查是否为短时间内重复提交相同内容（防刷核心逻辑）
+      // 检查今日留言总数是否已达上限（全局每天最多10条）
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const [todayCount] = await db.execute(
+        'SELECT COUNT(*) as count FROM messages WHERE created_at >= ?',
+        [todayStart]
+      );
+      
+      const DAILY_LIMIT = 10;
+      if (todayCount[0].count >= DAILY_LIMIT) {
+        console.warn(`[留言板] 今日留言已达上限 - 数量: ${todayCount[0].count}/${DAILY_LIMIT}, IP: ${ipAddress}, 用户: ${username}`);
+        return res.status(429).json({
+          success: false,
+          error: `今日留言数量已达上限（每天最多${DAILY_LIMIT}条），请明天再试`
+        });
+      }
+      
+      // 检查是否为短时间内重复提交相同内容（防刷核心逻辑）
       const cacheKey = `${ipAddress}_${username}_${content.trim()}`;
       const now = Date.now();
       if (recentMessagesCache.has(cacheKey)) {

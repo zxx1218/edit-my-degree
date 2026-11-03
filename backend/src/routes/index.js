@@ -565,7 +565,7 @@ function setupRoutes(app, db, JWT_SECRET) {
   // 获取留言列表接口 - 用于获取所有用户的留言（分页）
   app.post('/api/get-messages', generalLimiter, getMessagesModule.initialize(db, JWT_SECRET));
   
-  // 添加留言接口 - 应用双重限流 + 签名验证，防止恶意刷留言
+  // 添加留言接口 - 双重限流 + 签名验证 + 每日上限，防止恶意刷留言
   app.post('/api/add-message', 
     addMessageLimiter,              // 第一层：分钟级限流（3次/分钟）
     addMessageHourlyLimiter,        // 第二层：小时级限流（20次/小时）
