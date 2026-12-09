@@ -1,3 +1,22 @@
+const path = require('path');
+const winston = require('winston');
+
+/**
+ * 独立的文件日志器，绕过全局 console.error。
+ * 全局 console.error 会触发 Bark 错误告警，而告警流程本身又会写通知历史入库，
+ * 数据库故障时会形成 "错误日志 → Bark告警 → 写库失败 → 再打错误日志" 的递归雪崩。
+ */
+const historyErrorLogger = winston.createLogger({
+  level: 'error',
+  transports: [
+    new winston.transports.File({
+      filename: path.join(__dirname, '..', 'logs', 'notification-history-error.log'),
+      maxsize: 5242880,
+      maxFiles: 2
+    })
+  ]
+});
+
 /**
  * 记录通知历史到数据库
  * @param {Object} params - 通知参数
@@ -58,14 +77,10 @@ async function recordNotificationHistory(params) {
     console.info(`[通知历史] ✅ 已记录${channel === 'bark' ? 'Bark' : '邮件'}通知: ${title}`);
     
   } catch (error) {
-    console.error('[通知历史] ❌ 记录失败');
-    console.error(`[通知历史] 🔴 错误类型: ${error.constructor.name}`);
-    console.error(`[通知历史] 🔴 错误消息: ${error.message}`);
-    console.error(`[通知历史] 🔴 错误代码: ${error.code || 'N/A'}`);
-    if (error.stack) {
-      console.error(`[通知历史] 📚 堆栈跟踪:\n${error.stack}`);
-    }
-    console.error(`[通知历史] 🔍 失败的参数 - channel: ${params?.channel}, title: ${params?.title?.substring(0, 30)}, status: ${params?.status}`);
+    // 使用独立日志器记录失败，避免经由全局 console.error 再次触发 Bark 告警形成递归
+    historyErrorLogger.error(
+      `[通知历史] 记录失败: ${error.message} | channel: ${params?.channel}, title: ${params?.title}, status: ${params?.status}`
+    );
     // 不抛出错误，避免影响主流程
   }
 }

@@ -258,7 +258,7 @@ function safeRecordNotification(params) {
 }
 
 /**
- * 发送Bark错误通知
+ * 发送Bark错误通知（外层包装：整个执行期间持有防递归标志）
  * @param {string} errorMessage - 错误消息内容
  * @param {object} metadata - 额外的元数据
  */
@@ -279,6 +279,19 @@ async function sendErrorBarkNotification(errorMessage, metadata = {}) {
     return;
   }
 
+  // 标志覆盖所有分支（包括未启用/限流分支中的通知历史入库），
+  // 避免"错误日志 → 告警 → 写历史失败 → 再打错误日志"的递归雪崩
+  isSendingBarkNotification = true;
+  try {
+    await doSendErrorBarkNotification(errorMessage, metadata);
+  } catch (err) {
+    // 通知流程内部已有异常处理，此处兜底防止影响日志写入
+  } finally {
+    isSendingBarkNotification = false;
+  }
+}
+
+async function doSendErrorBarkNotification(errorMessage, metadata = {}) {
   // 检查Bark是否启用
   if (!barkNotifier.isEnabled()) {
     safeRecordNotification({
@@ -399,9 +412,6 @@ async function sendErrorBarkNotification(errorMessage, metadata = {}) {
   
   // 使用Bark模板生成通知内容
   const notification = getSystemErrorAlert({ errorMessage, timestamp });
-  
-  // 设置发送标志
-  isSendingBarkNotification = true;
 
   try {
     // 发送Bark通知
@@ -509,9 +519,6 @@ async function sendErrorBarkNotification(errorMessage, metadata = {}) {
       status: 'failed',
       errorMessage: error.message
     });
-  } finally {
-    // 重置发送标志
-    isSendingBarkNotification = false;
   }
 }
 
