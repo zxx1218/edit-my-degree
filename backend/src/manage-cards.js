@@ -476,30 +476,27 @@ const manageCards = (db) => async (req, res) => {
             message += `，用户 ${username} 当前PDF积分剩余 ${pdfRemaining} 分`;
           }
           
-          // 发送 Bark 通知（异步执行，不阻塞响应）
+          // 发送 Bark 通知（不阻塞响应；sendNotification 内部会按需刷新配置，
+          // 避免多 worker 部署下某个进程持有过期的禁用配置导致漏发）
           const barkNotifier = require('./bark-notifier');
-          if (barkNotifier.isEnabled()) {
-            const notification = getRechargeNotification({
-              username,
-              cardType: cardInfo.type,
-              cardValues: cardInfo.values,
-              remainingLogins: loginRemaining,
-              remainingPdfLimit: pdfRemaining,
-              timestamp: new Date().toLocaleString('zh-CN')
-            });
+          const notification = getRechargeNotification({
+            username,
+            cardType: cardInfo.type,
+            cardValues: cardInfo.values,
+            remainingLogins: loginRemaining,
+            remainingPdfLimit: pdfRemaining,
+            timestamp: new Date().toLocaleString('zh-CN')
+          });
 
-            barkNotifier.sendNotification(notification).then(result => {
-              if (result.success) {
-                console.info(`[Bark通知] 充值通知已发送 - 用户: ${username}, 类型: ${cardInfo.type}, 面值: ${cardInfo.values}`);
-              } else {
-                console.error(`[Bark通知] 充值通知发送失败 - 用户: ${username}, 类型: ${cardInfo.type}, 错误: ${result.error}`);
-              }
-            }).catch(err => {
-              console.error('[Bark通知] 通知发送异常:', err.message);
-            });
-          } else {
-            console.warn(`[Bark通知] 通知功能未启用，跳过充值通知 - 用户: ${username}, 类型: ${cardInfo.type}`);
-          }
+          barkNotifier.sendNotification(notification).then(result => {
+            if (result.success) {
+              console.info(`[Bark通知] 充值通知已发送 - 用户: ${username}, 类型: ${cardInfo.type}, 面值: ${cardInfo.values}`);
+            } else {
+              console.error(`[Bark通知] 充值通知发送失败 - 用户: ${username}, 类型: ${cardInfo.type}, 面值: ${cardInfo.values}, 错误: ${result.error}`);
+            }
+          }).catch(err => {
+            console.error('[Bark通知] 通知发送异常:', err.message);
+          });
           
           return res.json({
             success: true,

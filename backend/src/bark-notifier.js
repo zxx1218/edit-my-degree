@@ -20,6 +20,14 @@ let barkConfig = {
 // 数据库引用
 let db = null;
 
+// 配置最后加载时间（用于 TTL 刷新，避免多 worker 间配置不一致）
+let lastConfigLoadedAt = 0;
+
+// 配置刷新单飞锁（并发调用共享同一次刷新）
+let refreshPromise = null;
+
+const CONFIG_TTL_MS = 60 * 1000;
+
 /**
  * 设置数据库连接（用于读取动态配置）
  * @param {Object} dbConnection - 数据库连接或连接池
@@ -160,6 +168,8 @@ async function initialize() {
   } catch (error) {
     console.error('[Bark通知] 初始化失败:', error.message);
     barkConfig.enabled = false;
+  } finally {
+    lastConfigLoadedAt = Date.now();
   }
 }
 
@@ -177,6 +187,9 @@ async function initialize() {
  * @returns {Promise<Object>} 推送结果
  */
 async function sendNotification(options) {
+  // 发送前确保配置新鲜（被禁用或缓存过期的 worker 会先从数据库重新加载）
+  await ensureConfigFresh();
+
   if (!barkConfig.enabled) {
     const { title, body, group, level, sound } = options;
     const { recordNotificationHistory } = require('./notification-history');
@@ -312,10 +325,28 @@ function getConfig() {
 }
 
 /**
- * 刷新配置（从数据库重新读取）
+ * 刷新配置（从数据库重新读取，单飞：并发调用共享同一次刷新）
  */
 async function refreshConfig() {
-  await initialize();
+  if (refreshPromise) {
+    return refreshPromise;
+  }
+  refreshPromise = initialize().finally(() => {
+    refreshPromise = null;
+  });
+  return refreshPromise;
+}
+
+/**
+ * 确保配置未过期：超过 TTL 或当前处于禁用状态时重新从数据库加载。
+ * 多 worker 部署时，某个 worker 可能因启动时序或缓存过期而持有旧的禁用配置，
+ * 这里会被动自愈，避免该 worker 永久漏发通知。
+ */
+async function ensureConfigFresh() {
+  if (barkConfig.enabled && Date.now() - lastConfigLoadedAt <= CONFIG_TTL_MS) {
+    return;
+  }
+  await refreshConfig();
 }
 
 // 导出模块

@@ -50,7 +50,7 @@ function initialize(pool, jwtSecret) {
             identifier: ipAddress,
             sendFn: (n) => barkNotifier.sendNotification(n),
             notification,
-          });
+          }).catch(err => ({ sent: false, reason: 'error', error: err.message }));
           
           if (result.sent) {
             console.safe('[认证] 黑名单IP登录告警通知发送成功');
@@ -139,7 +139,7 @@ function initialize(pool, jwtSecret) {
             identifier: username,
             sendFn: (n) => barkNotifier.sendNotification(n),
             notification,
-          });
+          }).catch(err => ({ sent: false, reason: 'error', error: err.message }));
           
           if (result.sent) {
             console.safe('[认证] 黑名单用户登录告警通知发送成功');

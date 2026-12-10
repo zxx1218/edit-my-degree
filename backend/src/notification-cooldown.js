@@ -98,15 +98,15 @@ function recordSent(type, identifier) {
  * @returns {Promise<{sent: boolean, reason: string, remainingSeconds?: number}>}
  */
 async function sendWithCooldown({ type, identifier, sendFn, notification }) {
-  const { shouldSend, remainingSeconds } = shouldSend(type, identifier);
+  const checkResult = shouldSend(type, identifier);
   
-  if (!shouldSend) {
-    const minutes = Math.ceil(remainingSeconds / 60);
+  if (!checkResult.shouldSend) {
+    const minutes = Math.ceil(checkResult.remainingSeconds / 60);
     console.safe(`[通知冷却] 跳过发送 ${type} (${identifier})，冷却中，剩余 ${minutes} 分钟`);
     return {
       sent: false,
       reason: 'cooldown',
-      remainingSeconds,
+      remainingSeconds: checkResult.remainingSeconds,
     };
   }
   

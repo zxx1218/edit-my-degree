@@ -1383,7 +1383,7 @@ const Login = () => {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-amber-800">赠送PDF积分到账提醒</p>
-                  <p className="text-xs text-amber-600 mt-0.5">系统将在<span className="font-bold">5分钟内</span>自动赠送 <span className="font-bold text-amber-600">30个PDF积分</span> 到您的账户</p>
+                  <p className="text-xs text-amber-600 mt-0.5">系统将在<span className="font-bold">5分钟内</span>自动赠送 <span className="font-bold text-amber-600">90个PDF积分</span> 到您的账户</p>
                 </div>
               </div>
             </div>

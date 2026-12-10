@@ -94,7 +94,7 @@ async function addToBlacklist(ipAddress, reason) {
         identifier: ipAddress,
         sendFn: (n) => barkNotifier.sendNotification(n),
         notification,
-      });
+      }).catch(err => ({ sent: false, reason: 'error', error: err.message }));
       
       if (result.sent) {
         console.safe('[安全防护] IP封禁告警通知发送成功');
@@ -166,7 +166,7 @@ async function autoBlockIp(ipAddress, reason, source = '未知模块', durationM
         identifier: ipAddress,
         sendFn: (n) => barkNotifier.sendNotification(n),
         notification,
-      });
+      }).catch(err => ({ sent: false, reason: 'error', error: err.message }));
       
       if (result.sent) {
         console.safe('[安全防护] IP自动封禁通知发送成功');
