@@ -37,6 +37,7 @@ const getUserActivityHeatmapModule = require('../get-user-activity-heatmap');
 const getTopActiveUsersModule = require('../get-top-active-users');
 const getMessagesModule = require('../get-messages');
 const addMessageModule = require('../add-message');
+const presenceModule = require('../online-presence');
 const deleteUserModule = require('../delete-user');
 const getTodayLoginDetailsModule = require('../get-today-login-details');
 const getTodayIncomeModule = require('../get-today-income');
@@ -564,6 +565,11 @@ function setupRoutes(app, db, JWT_SECRET) {
 
   // 获取留言列表接口 - 用于获取所有用户的留言（分页）
   app.post('/api/get-messages', generalLimiter, getMessagesModule.initialize(db, JWT_SECRET));
+
+  // 在线状态接口：心跳上报（登录用户定时调用） + 实时在线人数（登录页轮询）
+  const presenceHandlers = presenceModule.initialize(db);
+  app.post('/api/heartbeat', generalLimiter, signatureValidationMiddleware, presenceHandlers.heartbeatHandler);
+  app.post('/api/online-count', generalLimiter, signatureValidationMiddleware, presenceHandlers.countHandler);
   
   // 添加留言接口 - 双重限流 + 签名验证 + 每日上限，防止恶意刷留言
   app.post('/api/add-message', 

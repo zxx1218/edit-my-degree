@@ -27,7 +27,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Info, MessageSquare, Send, ChevronLeft, ChevronRight, AlertCircle, RefreshCw } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { loginUser, changePassword, resetPassword, getMessages, addMessage, createSignedRequestOptions, fetchWithBlacklistCheck, type Message } from "@/lib/api";
+import { loginUser, changePassword, resetPassword, getMessages, addMessage, getOnlineCount, createSignedRequestOptions, fetchWithBlacklistCheck, type Message } from "@/lib/api";
 
 const generateMathCaptcha = () => {
   let num1 = Math.floor(Math.random() * 10) + 1;
@@ -99,11 +99,35 @@ const Login = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [captchaAnswer, setCaptchaAnswer] = useState("");
   const [captcha, setCaptcha] = useState(generateMathCaptcha);
+  const [onlineCount, setOnlineCount] = useState<number | null>(null);
   const pageSize = 3; // 每页显示3条留言
 
   const refreshCaptcha = useCallback(() => {
     setCaptcha(generateMathCaptcha());
     setCaptchaAnswer("");
+  }, []);
+
+  // 轮询实时在线人数
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadOnlineCount = async () => {
+      try {
+        const result = await getOnlineCount();
+        if (!cancelled && result.success && typeof result.count === "number") {
+          setOnlineCount(result.count);
+        }
+      } catch {
+        // 静默失败，不影响登录流程，下次轮询重试
+      }
+    };
+
+    loadOnlineCount();
+    const timer = setInterval(loadOnlineCount, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, []);
 
   const navigate = useNavigate();
@@ -489,6 +513,20 @@ const Login = () => {
         className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse"
         style={{ animationDelay: "1s" }}
       />
+
+      {/* 实时在线人数胶囊（悬浮右上角，不占用卡片布局空间） */}
+      {onlineCount !== null && (
+        <div
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400 backdrop-blur-sm animate-breathing select-none"
+          title="近5分钟内有活动的用户"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="tabular-nums">{onlineCount} 人在线</span>
+        </div>
+      )}
 
       <Card className="w-full max-w-md shadow-2xl border-primary/10 backdrop-blur-sm bg-card/95 relative z-10 animate-fade-in">
         

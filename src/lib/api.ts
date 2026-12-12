@@ -382,6 +382,22 @@ export const addMessage = async (content: string, username: string): Promise<Add
   return data;
 };
 
+// 在线状态心跳上报（登录用户定时调用）
+export const sendHeartbeat = async (username: string): Promise<{ success: boolean; count?: number; error?: string }> => {
+  const options = createSignedRequestOptions('POST', '/api/heartbeat', { username });
+  const response = await fetchWithBlacklistCheck(`${API_BASE_URL}/heartbeat`, options);
+
+  return response.json();
+};
+
+// 获取实时在线人数（登录页轮询）
+export const getOnlineCount = async (): Promise<{ success: boolean; count?: number; error?: string }> => {
+  const options = createSignedRequestOptions('POST', '/api/online-count', {});
+  const response = await fetchWithBlacklistCheck(`${API_BASE_URL}/online-count`, options);
+
+  return response.json();
+};
+
 // 回复留言 API
 export interface ReplyMessageResponse {
   success: boolean;

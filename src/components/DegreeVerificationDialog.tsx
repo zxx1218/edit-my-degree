@@ -774,6 +774,13 @@ const DegreeVerificationDialog = ({
               📁 文件名：{pdfFileName}
             </div>
           </div>
+
+          {/* 二维码扫码提示 */}
+          <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+            <p className="text-xs text-amber-800 dark:text-amber-200">
+              ⚠️ <strong>二维码提示：</strong>报告二维码请勿使用微信扫码，请使用其他扫码工具扫码查看。
+            </p>
+          </div>
           
           {/* 操作按钮 */}
           <div className="flex gap-3">

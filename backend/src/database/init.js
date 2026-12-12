@@ -348,6 +348,13 @@ async function createTables(db) {
     )
     `,
     `
+    CREATE TABLE IF NOT EXISTS user_presence (
+      username VARCHAR(255) NOT NULL PRIMARY KEY COMMENT '在线用户名',
+      last_seen TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '最后心跳时间',
+      INDEX idx_last_seen (last_seen)
+    )
+    `,
+    `
     CREATE TABLE IF NOT EXISTS ip_blacklist (
       id VARCHAR(36) NOT NULL DEFAULT (UUID()) PRIMARY KEY COMMENT '黑名单记录唯一标识ID',
       ip_address VARCHAR(45) NOT NULL COMMENT '被封禁的IP地址',

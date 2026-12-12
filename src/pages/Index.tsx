@@ -10,7 +10,7 @@ import ActionMenuDialog from "@/components/ActionMenuDialog";
 import AddRecordDialog from "@/components/AddRecordDialog";
 import AddExamDialog from "@/components/AddExamDialog";
 import { toast } from "sonner";
-import { getUserData, updateData } from "@/lib/api";
+import { getUserData, updateData, sendHeartbeat } from "@/lib/api";
 import { 
   sortByDegreeLevel, 
   sortByDegreeType, 
@@ -69,6 +69,31 @@ const Index = () => {
     const dailyBanner = getDailyBanner(totalImages);
     setBannerImage(dailyBanner);
   }, []);
+
+  // 在线状态心跳：进入页面立即上报，之后每分钟一次；标签页恢复可见时补报
+  useEffect(() => {
+    const username = currentUser?.username;
+    if (!username) return;
+
+    const beat = () => {
+      sendHeartbeat(username).catch(() => {
+        // 心跳失败不影响主流程
+      });
+    };
+
+    beat();
+    const timer = setInterval(beat, 60000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") beat();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [currentUser?.username]);
 
   const { data: userData, isLoading: loading } = useQuery({
     queryKey: ["userData", currentUser?.id],
