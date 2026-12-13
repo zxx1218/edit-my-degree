@@ -1,0 +1,1677 @@
+{
+  "generatedAt": "2026-12-13T05:42:17.540Z",
+  "target": "http://127.0.0.1:20000",
+  "host": "localhost",
+  "node": "v24.14.1",
+  "config": {
+    "baseUrl": "http://127.0.0.1:20000",
+    "mode": "all",
+    "concurrency": 20,
+    "duration": 30,
+    "rate": 0,
+    "timeoutMs": 10000,
+    "rampStart": 10,
+    "rampMax": 100,
+    "rampStep": 20,
+    "stepDuration": 10,
+    "spikeCount": 500,
+    "spikeConcurrency": 100,
+    "soakConcurrency": 5,
+    "soakDuration": 300,
+    "enableWrite": false,
+    "spoofIp": true,
+    "ipPoolSize": 2000,
+    "ipPrefix": "198.18",
+    "pdfCount": 10,
+    "pdfConcurrency": 2
+  },
+  "identity": {
+    "userTokenSource": "minted",
+    "adminTokenSource": "minted"
+  },
+  "smoke": {
+    "failures": 0,
+    "rows": [
+      {
+        "endpoint": "online-count",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 13.3,
+        "snippet": ""
+      },
+      {
+        "endpoint": "online-count",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 1.7,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-messages",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 3.3,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-messages",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 2.4,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-user-data",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 3.3,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-user-data",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 3.3,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-today-login-count",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 15.4,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-today-login-count",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 13.4,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-top-active-users",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 40.3,
+        "snippet": ""
+      },
+      {
+        "endpoint": "get-top-active-users",
+        "status": 200,
+        "expected": "200",
+        "ok": true,
+        "latencyMs": 38.4,
+        "snippet": ""
+      },
+      {
+        "endpoint": "query-user",
+        "status": 404,
+        "expected": "200/404",
+        "ok": true,
+        "latencyMs": 2,
+        "snippet": ""
+      },
+      {
+        "endpoint": "query-user",
+        "status": 404,
+        "expected": "200/404",
+        "ok": true,
+        "latencyMs": 1.7,
+        "snippet": ""
+      },
+      {
+        "endpoint": "qr-redirect",
+        "status": 404,
+        "expected": "200/301/302/404",
+        "ok": true,
+        "latencyMs": 3.1,
+        "snippet": ""
+      },
+      {
+        "endpoint": "qr-redirect",
+        "status": 404,
+        "expected": "200/301/302/404",
+        "ok": true,
+        "latencyMs": 2.7,
+        "snippet": ""
+      },
+      {
+        "endpoint": "auth-invalid",
+        "status": 401,
+        "expected": "401",
+        "ok": true,
+        "latencyMs": 3.2,
+        "snippet": ""
+      },
+      {
+        "endpoint": "auth-invalid",
+        "status": 401,
+        "expected": "401",
+        "ok": true,
+        "latencyMs": 3,
+        "snippet": ""
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "load",
+      "durationSec": 30.1,
+      "total": 22178,
+      "ok": 22178,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 737.7,
+      "avgMs": 27.1,
+      "p50": 13.3,
+      "p90": 74.7,
+      "p95": 100.1,
+      "p99": 128,
+      "max": 189.5,
+      "totalMB": 22.94,
+      "statuses": {
+        "200": 20873,
+        "404": 1305
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 6442,
+          "ok": 6442,
+          "fail": 0,
+          "rps": 214.3,
+          "successRate": 100,
+          "avgMs": 21.4,
+          "p50": 14.6,
+          "p95": 54.6,
+          "p99": 72.1,
+          "statuses": {
+            "200": 6442
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 6431,
+          "ok": 6431,
+          "fail": 0,
+          "rps": 213.9,
+          "successRate": 100,
+          "avgMs": 0.9,
+          "p50": 0.7,
+          "p95": 1.9,
+          "p99": 2.9,
+          "statuses": {
+            "200": 6431
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 3752,
+          "ok": 3752,
+          "fail": 0,
+          "rps": 124.8,
+          "successRate": 100,
+          "avgMs": 41.1,
+          "p50": 35.5,
+          "p95": 91.5,
+          "p99": 113.2,
+          "statuses": {
+            "200": 3752
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 2633,
+          "ok": 2633,
+          "fail": 0,
+          "rps": 87.6,
+          "successRate": 100,
+          "avgMs": 61.7,
+          "p50": 61.2,
+          "p95": 126.7,
+          "p99": 147.7,
+          "statuses": {
+            "200": 2633
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 1615,
+          "ok": 1615,
+          "fail": 0,
+          "rps": 53.7,
+          "successRate": 100,
+          "avgMs": 78,
+          "p50": 73.6,
+          "p95": 128.9,
+          "p99": 144.8,
+          "statuses": {
+            "200": 1615
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 1305,
+          "ok": 1305,
+          "fail": 0,
+          "rps": 43.4,
+          "successRate": 100,
+          "avgMs": 10.9,
+          "p50": 6.7,
+          "p95": 38.1,
+          "p99": 47.3,
+          "statuses": {
+            "404": 1305
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        732,
+        798,
+        716,
+        800,
+        668,
+        723,
+        641,
+        674,
+        716,
+        751,
+        712,
+        800,
+        758,
+        786,
+        813,
+        678,
+        739,
+        644,
+        756,
+        705,
+        791,
+        752,
+        723,
+        708,
+        891,
+        736,
+        730,
+        748,
+        711,
+        758,
+        20
+      ]
+    },
+    {
+      "name": "spike",
+      "durationSec": 0.7,
+      "total": 500,
+      "ok": 500,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 723.6,
+      "avgMs": 123.6,
+      "p50": 108.7,
+      "p90": 281.9,
+      "p95": 326.4,
+      "p99": 447.6,
+      "max": 465.3,
+      "totalMB": 0.49,
+      "statuses": {
+        "200": 473,
+        "404": 27
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 148,
+          "ok": 148,
+          "fail": 0,
+          "rps": 214.2,
+          "successRate": 100,
+          "avgMs": 130.6,
+          "p50": 112.8,
+          "p95": 281.7,
+          "p99": 313.3,
+          "statuses": {
+            "200": 148
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 135,
+          "ok": 135,
+          "fail": 0,
+          "rps": 195.4,
+          "successRate": 100,
+          "avgMs": 3,
+          "p50": 0.7,
+          "p95": 14.1,
+          "p99": 19.1,
+          "statuses": {
+            "200": 135
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 87,
+          "ok": 87,
+          "fail": 0,
+          "rps": 125.9,
+          "successRate": 100,
+          "avgMs": 262.8,
+          "p50": 263.7,
+          "p95": 448.3,
+          "p99": 465.3,
+          "statuses": {
+            "200": 87
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 73,
+          "ok": 73,
+          "fail": 0,
+          "rps": 105.6,
+          "successRate": 100,
+          "avgMs": 181.9,
+          "p50": 167.9,
+          "p95": 318.1,
+          "p99": 345.7,
+          "statuses": {
+            "200": 73
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 30,
+          "ok": 30,
+          "fail": 0,
+          "rps": 43.4,
+          "successRate": 100,
+          "avgMs": 146.2,
+          "p50": 139,
+          "p95": 240.2,
+          "p99": 247.4,
+          "statuses": {
+            "200": 30
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 27,
+          "ok": 27,
+          "fail": 0,
+          "rps": 39.1,
+          "successRate": 100,
+          "avgMs": 57.6,
+          "p50": 66.1,
+          "p95": 101.5,
+          "p99": 102.8,
+          "statuses": {
+            "404": 27
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        500
+      ],
+      "spikeElapsedSec": 0.7,
+      "spikeAchievedRps": 723.6
+    },
+    {
+      "name": "soak",
+      "durationSec": 300,
+      "total": 166237,
+      "ok": 166237,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 554.1,
+      "avgMs": 9,
+      "p50": 1.4,
+      "p90": 42,
+      "p95": 60.9,
+      "p99": 72.4,
+      "max": 155.5,
+      "totalMB": 171.68,
+      "statuses": {
+        "200": 156220,
+        "404": 10017
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 48114,
+          "ok": 48114,
+          "fail": 0,
+          "rps": 160.4,
+          "successRate": 100,
+          "avgMs": 1.5,
+          "p50": 1.4,
+          "p95": 2.2,
+          "p99": 2.9,
+          "statuses": {
+            "200": 48114
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 47711,
+          "ok": 47711,
+          "fail": 0,
+          "rps": 159,
+          "successRate": 100,
+          "avgMs": 0.5,
+          "p50": 0.5,
+          "p95": 0.8,
+          "p99": 1.1,
+          "statuses": {
+            "200": 47711
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 28061,
+          "ok": 28061,
+          "fail": 0,
+          "rps": 93.5,
+          "successRate": 100,
+          "avgMs": 2,
+          "p50": 1.8,
+          "p95": 3.2,
+          "p99": 4.2,
+          "statuses": {
+            "200": 28061
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 20132,
+          "ok": 20132,
+          "fail": 0,
+          "rps": 67.1,
+          "successRate": 100,
+          "avgMs": 31.5,
+          "p50": 34.6,
+          "p95": 62.7,
+          "p99": 69.9,
+          "statuses": {
+            "200": 20132
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 12202,
+          "ok": 12202,
+          "fail": 0,
+          "rps": 40.7,
+          "successRate": 100,
+          "avgMs": 57.3,
+          "p50": 63.2,
+          "p95": 76.1,
+          "p99": 82.5,
+          "statuses": {
+            "200": 12202
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 10017,
+          "ok": 10017,
+          "fail": 0,
+          "rps": 33.4,
+          "successRate": 100,
+          "avgMs": 1.1,
+          "p50": 1,
+          "p95": 1.7,
+          "p99": 2.2,
+          "statuses": {
+            "404": 10017
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        518,
+        557,
+        517,
+        534,
+        448,
+        604,
+        553,
+        476,
+        532,
+        585,
+        602,
+        559,
+        546,
+        598,
+        532,
+        556,
+        515,
+        558,
+        547,
+        688,
+        590,
+        568,
+        671,
+        591,
+        558,
+        488,
+        538,
+        552,
+        471,
+        494,
+        477,
+        555,
+        567,
+        548,
+        510,
+        573,
+        502,
+        548,
+        564,
+        572,
+        586,
+        518,
+        605,
+        562,
+        446,
+        497,
+        547,
+        454,
+        497,
+        527,
+        504,
+        517,
+        597,
+        459,
+        486,
+        515,
+        622,
+        626,
+        519,
+        563,
+        540,
+        602,
+        599,
+        602,
+        534,
+        520,
+        571,
+        535,
+        519,
+        579,
+        573,
+        528,
+        657,
+        596,
+        528,
+        473,
+        551,
+        514,
+        594,
+        565,
+        597,
+        602,
+        606,
+        558,
+        560,
+        565,
+        504,
+        557,
+        537,
+        599,
+        609,
+        543,
+        586,
+        571,
+        565,
+        507,
+        585,
+        585,
+        594,
+        527,
+        564,
+        545,
+        548,
+        533,
+        636,
+        505,
+        487,
+        477,
+        495,
+        513,
+        609,
+        541,
+        608,
+        550,
+        574,
+        625,
+        554,
+        505,
+        551,
+        557,
+        536,
+        531,
+        499,
+        513,
+        604,
+        602,
+        615,
+        455,
+        556,
+        621,
+        570,
+        572,
+        534,
+        575,
+        571,
+        501,
+        602,
+        577,
+        504,
+        444,
+        578,
+        548,
+        571,
+        589,
+        533,
+        551,
+        565,
+        597,
+        595,
+        625,
+        492,
+        563,
+        588,
+        640,
+        481,
+        674,
+        532,
+        555,
+        544,
+        510,
+        607,
+        546,
+        512,
+        551,
+        591,
+        548,
+        539,
+        583,
+        409,
+        626,
+        533,
+        660,
+        612,
+        486,
+        563,
+        621,
+        608,
+        515,
+        599,
+        546,
+        492,
+        507,
+        566,
+        639,
+        481,
+        523,
+        613,
+        552,
+        525,
+        458,
+        577,
+        569,
+        496,
+        544,
+        596,
+        538,
+        518,
+        560,
+        500,
+        604,
+        530,
+        480,
+        603,
+        588,
+        531,
+        586,
+        471,
+        574,
+        460,
+        642,
+        519,
+        520,
+        507,
+        576,
+        546,
+        458,
+        560,
+        607,
+        540,
+        588,
+        531,
+        582,
+        548,
+        518,
+        616,
+        517,
+        522,
+        500,
+        573,
+        534,
+        576,
+        599,
+        486,
+        511,
+        579,
+        585,
+        472,
+        586,
+        556,
+        566,
+        506,
+        537,
+        566,
+        538,
+        570,
+        568,
+        450,
+        583,
+        555,
+        549,
+        548,
+        543,
+        590,
+        593,
+        645,
+        599,
+        565,
+        522,
+        558,
+        587,
+        542,
+        632,
+        526,
+        538,
+        583,
+        592,
+        528,
+        498,
+        645,
+        563,
+        628,
+        505,
+        489,
+        615,
+        525,
+        544,
+        664,
+        595,
+        588,
+        658,
+        563,
+        598,
+        527,
+        507,
+        534,
+        527,
+        575,
+        564,
+        663,
+        612,
+        537,
+        676,
+        590,
+        569,
+        513,
+        493,
+        532,
+        528,
+        533,
+        569,
+        5
+      ]
+    },
+    {
+      "name": "auth",
+      "durationSec": 15,
+      "total": 39843,
+      "ok": 39843,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 2655.8,
+      "avgMs": 3.8,
+      "p50": 3.8,
+      "p90": 4.3,
+      "p95": 4.7,
+      "p99": 5.3,
+      "max": 11.8,
+      "totalMB": 2.77,
+      "statuses": {
+        "401": 39843
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "auth-wrong-password",
+          "count": 39493,
+          "ok": 39493,
+          "fail": 0,
+          "rps": 2632.5,
+          "successRate": 100,
+          "avgMs": 3.8,
+          "p50": 3.8,
+          "p95": 4.7,
+          "p99": 5.3,
+          "statuses": {
+            "401": 39493
+          },
+          "samples": []
+        },
+        {
+          "name": "auth-nonexistent-user",
+          "count": 350,
+          "ok": 350,
+          "fail": 0,
+          "rps": 23.3,
+          "successRate": 100,
+          "avgMs": 3.7,
+          "p50": 3.8,
+          "p95": 4.7,
+          "p99": 5.4,
+          "statuses": {
+            "401": 350
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        2607,
+        2659,
+        2693,
+        2691,
+        2706,
+        2714,
+        2700,
+        2686,
+        2682,
+        2709,
+        2711,
+        2664,
+        2510,
+        2503,
+        2598,
+        10
+      ]
+    }
+  ],
+  "stressSteps": [
+    {
+      "concurrency": 10,
+      "name": "stress-c10",
+      "durationSec": 10.1,
+      "total": 5689,
+      "ok": 5689,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 565.8,
+      "avgMs": 17.6,
+      "p50": 3.9,
+      "p90": 71.3,
+      "p95": 95.2,
+      "p99": 111.1,
+      "max": 151,
+      "totalMB": 5.8,
+      "statuses": {
+        "200": 5347,
+        "404": 342
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "online-count",
+          "count": 1702,
+          "ok": 1702,
+          "fail": 0,
+          "rps": 169.3,
+          "successRate": 100,
+          "avgMs": 0.7,
+          "p50": 0.6,
+          "p95": 1.3,
+          "p99": 2.1,
+          "statuses": {
+            "200": 1702
+          },
+          "samples": []
+        },
+        {
+          "name": "get-messages",
+          "count": 1618,
+          "ok": 1618,
+          "fail": 0,
+          "rps": 160.9,
+          "successRate": 100,
+          "avgMs": 7.6,
+          "p50": 4.6,
+          "p95": 30.4,
+          "p99": 42.3,
+          "statuses": {
+            "200": 1618
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 971,
+          "ok": 971,
+          "fail": 0,
+          "rps": 96.6,
+          "successRate": 100,
+          "avgMs": 14.5,
+          "p50": 9.3,
+          "p95": 47.6,
+          "p99": 60,
+          "statuses": {
+            "200": 971
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 660,
+          "ok": 660,
+          "fail": 0,
+          "rps": 65.6,
+          "successRate": 100,
+          "avgMs": 61.5,
+          "p50": 68.7,
+          "p95": 111.2,
+          "p99": 129.1,
+          "statuses": {
+            "200": 660
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 396,
+          "ok": 396,
+          "fail": 0,
+          "rps": 39.4,
+          "successRate": 100,
+          "avgMs": 77.4,
+          "p50": 89.5,
+          "p95": 112.7,
+          "p99": 126,
+          "statuses": {
+            "200": 396
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 342,
+          "ok": 342,
+          "fail": 0,
+          "rps": 34,
+          "successRate": 100,
+          "avgMs": 4.3,
+          "p50": 2.6,
+          "p95": 19.8,
+          "p99": 31.1,
+          "statuses": {
+            "404": 342
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        590,
+        573,
+        541,
+        602,
+        543,
+        597,
+        546,
+        528,
+        555,
+        604,
+        10
+      ]
+    },
+    {
+      "concurrency": 30,
+      "name": "stress-c30",
+      "durationSec": 10.1,
+      "total": 7355,
+      "ok": 7355,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 730.2,
+      "avgMs": 40.9,
+      "p50": 30,
+      "p90": 101.5,
+      "p95": 119,
+      "p99": 153.3,
+      "max": 201,
+      "totalMB": 7.73,
+      "statuses": {
+        "200": 6900,
+        "404": 455
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 2153,
+          "ok": 2153,
+          "fail": 0,
+          "rps": 213.7,
+          "successRate": 100,
+          "avgMs": 38.6,
+          "p50": 35.4,
+          "p95": 79.6,
+          "p99": 102.7,
+          "statuses": {
+            "200": 2153
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 2103,
+          "ok": 2103,
+          "fail": 0,
+          "rps": 208.8,
+          "successRate": 100,
+          "avgMs": 0.8,
+          "p50": 0.6,
+          "p95": 1.5,
+          "p99": 2.4,
+          "statuses": {
+            "200": 2103
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 1205,
+          "ok": 1205,
+          "fail": 0,
+          "rps": 119.6,
+          "successRate": 100,
+          "avgMs": 74.5,
+          "p50": 72.3,
+          "p95": 129.9,
+          "p99": 162,
+          "statuses": {
+            "200": 1205
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 899,
+          "ok": 899,
+          "fail": 0,
+          "rps": 89.2,
+          "successRate": 100,
+          "avgMs": 78.4,
+          "p50": 77.3,
+          "p95": 144.5,
+          "p99": 171.4,
+          "statuses": {
+            "200": 899
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 540,
+          "ok": 540,
+          "fail": 0,
+          "rps": 53.6,
+          "successRate": 100,
+          "avgMs": 86.7,
+          "p50": 84.6,
+          "p95": 145.5,
+          "p99": 165.2,
+          "statuses": {
+            "200": 540
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 455,
+          "ok": 455,
+          "fail": 0,
+          "rps": 45.2,
+          "successRate": 100,
+          "avgMs": 19.1,
+          "p50": 12.9,
+          "p95": 48,
+          "p99": 52.4,
+          "statuses": {
+            "404": 455
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        806,
+        695,
+        705,
+        778,
+        753,
+        786,
+        648,
+        673,
+        728,
+        753,
+        30
+      ]
+    },
+    {
+      "concurrency": 50,
+      "name": "stress-c50",
+      "durationSec": 10.1,
+      "total": 7222,
+      "ok": 7222,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 713,
+      "avgMs": 69.7,
+      "p50": 63.1,
+      "p90": 157.5,
+      "p95": 183.4,
+      "p99": 231.1,
+      "max": 336.8,
+      "totalMB": 7.71,
+      "statuses": {
+        "200": 6794,
+        "404": 428
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 2106,
+          "ok": 2106,
+          "fail": 0,
+          "rps": 207.9,
+          "successRate": 100,
+          "avgMs": 73.5,
+          "p50": 68.4,
+          "p95": 140.8,
+          "p99": 171.6,
+          "statuses": {
+            "200": 2106
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 2069,
+          "ok": 2069,
+          "fail": 0,
+          "rps": 204.3,
+          "successRate": 100,
+          "avgMs": 1,
+          "p50": 0.6,
+          "p95": 1.7,
+          "p99": 4,
+          "statuses": {
+            "200": 2069
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 1213,
+          "ok": 1213,
+          "fail": 0,
+          "rps": 119.8,
+          "successRate": 100,
+          "avgMs": 142.5,
+          "p50": 134.2,
+          "p95": 231.8,
+          "p99": 284.4,
+          "statuses": {
+            "200": 1213
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 882,
+          "ok": 882,
+          "fail": 0,
+          "rps": 87.1,
+          "successRate": 100,
+          "avgMs": 117.3,
+          "p50": 115.4,
+          "p95": 194,
+          "p99": 234.7,
+          "statuses": {
+            "200": 882
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 524,
+          "ok": 524,
+          "fail": 0,
+          "rps": 51.7,
+          "successRate": 100,
+          "avgMs": 104.8,
+          "p50": 100.2,
+          "p95": 175.2,
+          "p99": 202.1,
+          "statuses": {
+            "200": 524
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 428,
+          "ok": 428,
+          "fail": 0,
+          "rps": 42.3,
+          "successRate": 100,
+          "avgMs": 35.6,
+          "p50": 27.1,
+          "p95": 86.3,
+          "p99": 101.3,
+          "statuses": {
+            "404": 428
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        747,
+        595,
+        700,
+        816,
+        720,
+        739,
+        666,
+        724,
+        707,
+        758,
+        50
+      ]
+    },
+    {
+      "concurrency": 70,
+      "name": "stress-c70",
+      "durationSec": 10.1,
+      "total": 7417,
+      "ok": 7417,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 733.3,
+      "avgMs": 94.8,
+      "p50": 92.3,
+      "p90": 207.4,
+      "p95": 241,
+      "p99": 301.4,
+      "max": 356.8,
+      "totalMB": 7.55,
+      "statuses": {
+        "200": 6927,
+        "404": 490
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "get-messages",
+          "count": 2187,
+          "ok": 2187,
+          "fail": 0,
+          "rps": 216.2,
+          "successRate": 100,
+          "avgMs": 105.1,
+          "p50": 103.4,
+          "p95": 173.3,
+          "p99": 211.7,
+          "statuses": {
+            "200": 2187
+          },
+          "samples": []
+        },
+        {
+          "name": "online-count",
+          "count": 2131,
+          "ok": 2131,
+          "fail": 0,
+          "rps": 210.7,
+          "successRate": 100,
+          "avgMs": 1,
+          "p50": 0.6,
+          "p95": 1.7,
+          "p99": 8.3,
+          "statuses": {
+            "200": 2131
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 1223,
+          "ok": 1223,
+          "fail": 0,
+          "rps": 120.9,
+          "successRate": 100,
+          "avgMs": 208,
+          "p50": 202.8,
+          "p95": 306.8,
+          "p99": 341.2,
+          "statuses": {
+            "200": 1223
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 866,
+          "ok": 866,
+          "fail": 0,
+          "rps": 85.6,
+          "successRate": 100,
+          "avgMs": 146.7,
+          "p50": 142.2,
+          "p95": 239.7,
+          "p99": 273.1,
+          "statuses": {
+            "200": 866
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 520,
+          "ok": 520,
+          "fail": 0,
+          "rps": 51.4,
+          "successRate": 100,
+          "avgMs": 122,
+          "p50": 116.5,
+          "p95": 193.5,
+          "p99": 219.7,
+          "statuses": {
+            "200": 520
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 490,
+          "ok": 490,
+          "fail": 0,
+          "rps": 48.4,
+          "successRate": 100,
+          "avgMs": 54.2,
+          "p50": 53.8,
+          "p95": 98,
+          "p99": 122.7,
+          "statuses": {
+            "404": 490
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        775,
+        773,
+        835,
+        741,
+        721,
+        680,
+        665,
+        658,
+        718,
+        781,
+        70
+      ]
+    },
+    {
+      "concurrency": 90,
+      "name": "stress-c90",
+      "durationSec": 10.1,
+      "total": 7422,
+      "ok": 7422,
+      "fail": 0,
+      "timeouts": 0,
+      "successRate": 100,
+      "rps": 735.6,
+      "avgMs": 121.7,
+      "p50": 121.9,
+      "p90": 267.9,
+      "p95": 309.5,
+      "p99": 371.5,
+      "max": 432.8,
+      "totalMB": 7.61,
+      "statuses": {
+        "200": 6968,
+        "404": 454
+      },
+      "errorKinds": {},
+      "endpoints": [
+        {
+          "name": "online-count",
+          "count": 2156,
+          "ok": 2156,
+          "fail": 0,
+          "rps": 213.7,
+          "successRate": 100,
+          "avgMs": 1,
+          "p50": 0.5,
+          "p95": 1.5,
+          "p99": 11.7,
+          "statuses": {
+            "200": 2156
+          },
+          "samples": []
+        },
+        {
+          "name": "get-messages",
+          "count": 2127,
+          "ok": 2127,
+          "fail": 0,
+          "rps": 210.8,
+          "successRate": 100,
+          "avgMs": 137.9,
+          "p50": 137.7,
+          "p95": 208.2,
+          "p99": 243.8,
+          "statuses": {
+            "200": 2127
+          },
+          "samples": []
+        },
+        {
+          "name": "get-user-data",
+          "count": 1253,
+          "ok": 1253,
+          "fail": 0,
+          "rps": 124.2,
+          "successRate": 100,
+          "avgMs": 272.5,
+          "p50": 273.2,
+          "p95": 376.1,
+          "p99": 414.5,
+          "statuses": {
+            "200": 1253
+          },
+          "samples": []
+        },
+        {
+          "name": "get-today-login-count",
+          "count": 887,
+          "ok": 887,
+          "fail": 0,
+          "rps": 87.9,
+          "successRate": 100,
+          "avgMs": 181.9,
+          "p50": 179.8,
+          "p95": 273.6,
+          "p99": 322,
+          "statuses": {
+            "200": 887
+          },
+          "samples": []
+        },
+        {
+          "name": "get-top-active-users",
+          "count": 545,
+          "ok": 545,
+          "fail": 0,
+          "rps": 54,
+          "successRate": 100,
+          "avgMs": 137.3,
+          "p50": 133.9,
+          "p95": 210,
+          "p99": 242.2,
+          "statuses": {
+            "200": 545
+          },
+          "samples": []
+        },
+        {
+          "name": "query-user",
+          "count": 454,
+          "ok": 454,
+          "fail": 0,
+          "rps": 45,
+          "successRate": 100,
+          "avgMs": 67,
+          "p50": 65.8,
+          "p95": 113.3,
+          "p99": 135.5,
+          "statuses": {
+            "404": 454
+          },
+          "samples": []
+        }
+      ],
+      "timeline": [
+        705,
+        738,
+        731,
+        701,
+        795,
+        713,
+        704,
+        652,
+        797,
+        796,
+        90
+      ]
+    }
+  ],
+  "pdf": {
+    "name": "pdf",
+    "durationSec": 11.3,
+    "total": 10,
+    "ok": 2,
+    "fail": 8,
+    "timeouts": 0,
+    "successRate": 20,
+    "rps": 0.9,
+    "avgMs": 2251.8,
+    "p50": 1,
+    "p90": 11239.4,
+    "p95": 11270,
+    "p99": 11270,
+    "max": 11270,
+    "totalMB": 0,
+    "statuses": {
+      "200": 2,
+      "429": 8
+    },
+    "errorKinds": {},
+    "endpoints": [
+      {
+        "name": "generate-degree-pdf",
+        "count": 10,
+        "ok": 2,
+        "fail": 8,
+        "rps": 0.9,
+        "successRate": 20,
+        "avgMs": 2251.8,
+        "p50": 1,
+        "p95": 11270,
+        "p99": 11270,
+        "statuses": {
+          "200": 2,
+          "429": 8
+        },
+        "samples": [
+          {
+            "status": 429,
+            "snippet": "{\"success\":false,\"error\":\"PDF生成操作过于频繁（每分钟最多2次），请稍后再试\"}"
+          },
+          {
+            "status": 429,
+            "snippet": "{\"success\":false,\"error\":\"PDF生成操作过于频繁（每分钟最多2次），请稍后再试\"}"
+          }
+        ]
+      }
+    ],
+    "timeline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10
+    ]
+  }
+}

@@ -57,9 +57,6 @@ const managePdfGenerationModule = require('../manage-pdf-generation');
 // 引入二维码重定向模块
 const qrRedirectModule = require('../qr-redirect');
 
-// 引入 IP归属地查询工具
-const { queryIPLocation, isChinaIP } = require('../ip-location');
-
 // 引入通知历史管理模块
 const getNotificationHistoryModule = require('../get-notification-history');
 const deleteNotificationHistoryModule = require('../delete-notification-history');
@@ -440,18 +437,6 @@ const signatureValidationMiddleware = async (req, res, next) => {
       // Token无效或过期，不影响正常流程，由具体接口处理
     }
   }
-  
-  // 异步查询 IP归属地（不阻塞主流程）
-  queryIPLocation(clientIp).then(ipLocation => {
-   console.info('签名验证通过', {
-      url: req.path,
-     userAgent: req.get('User-Agent'),
-      ip: clientIp,
-      ipLocation: ipLocation
-    });
-  }).catch(error => {
-   console.warn('IP归属地查询失败:', error.message);
-  });
   
   next();
 };
