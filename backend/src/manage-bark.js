@@ -63,7 +63,7 @@ async function handleGetConfig(db, req, res) {
   const sound = dynamicConfig.bark_sound || process.env.BARK_SOUND || 'paymentsuccess';
   const level = dynamicConfig.bark_level || process.env.BARK_LEVEL || 'active';
   const group = dynamicConfig.bark_group || process.env.BARK_GROUP || '学位管理系统充值通知';
-  const icon = dynamicConfig.bark_icon !== undefined ? dynamicConfig.bark_icon : (process.env.BARK_ICON || '');
+  const icon = dynamicConfig.bark_icon || process.env.BARK_ICON || '';
   const url = dynamicConfig.bark_url !== undefined ? dynamicConfig.bark_url : (process.env.BARK_URL || '');
   
   const dailyReportEnabled = dynamicConfig.bark_daily_report_enabled !== undefined
@@ -119,6 +119,7 @@ async function handleSendTest(db, req, res) {
       sound: sound || process.env.BARK_SOUND || 'paymentsuccess',
       device_keys: deviceKeys,
       group: group || '测试推送',
+      icon: process.env.BARK_ICON || '',
     }, {
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       timeout: 5000,

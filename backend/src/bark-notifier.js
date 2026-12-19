@@ -134,7 +134,7 @@ async function initialize() {
       barkConfig.group = dynamicConfig.bark_group;
     }
     
-    if (dynamicConfig.bark_icon !== undefined) {
+    if (dynamicConfig.bark_icon) {
       barkConfig.icon = dynamicConfig.bark_icon;
     }
     
