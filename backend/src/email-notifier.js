@@ -71,7 +71,7 @@ async function sendSecurityAlert(params) {
           body: message.length > 100 ? message.substring(0, 100) + '...' : message,
           group: '安全告警',
           level: 'critical',
-          sound: 'bell'
+          sound: 'silence'
         };
     }
     

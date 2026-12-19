@@ -19,7 +19,7 @@ function getIpBlacklistBlockNotification({ ip, username, action, timestamp }) {
     body: `IP: ${ip} | ${user}\n操作: ${action} | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -38,7 +38,7 @@ function getUserBlacklistBlockNotification({ username, reason, blockedUntil, tim
     body: `用户: ${username} | 原因: ${reason}\n封禁至: ${blockedUntil} | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -57,7 +57,7 @@ function getSuspiciousLoginNotification({ ip, username, attempts, timestamp }) {
     body: `用户: ${username} | IP: ${ip}\n尝试次数: ${attempts}次 | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'active',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -76,7 +76,7 @@ function getFailedLoginNotification({ ip, username, failedAttempts, timestamp })
     body: `用户: ${username} | IP: ${ip}\n失败次数: ${failedAttempts}次 | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'active',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -104,7 +104,7 @@ function getIpRateLimitBlockNotification({
     body: `IP: ${ip} | 请求: ${requestCount}/${maxRequests}\n窗口: ${timeWindow}秒 | 封禁: ${blockDuration}分钟 | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -123,7 +123,7 @@ function getFrequentPasswordChangeNotification({ username, ip, attempts, timesta
     body: `用户: ${username} | IP: ${ip}\n尝试次数: ${attempts}次 | 时间: ${timestamp}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -144,7 +144,7 @@ function getIpAutoBlockNotification({ ip, reason, source, blockDuration, blocked
     body: `IP: ${ip} | 来源: ${source}\n原因: ${reason}\n封禁: ${blockDuration}分钟 | 至: ${blockedUntil}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -163,7 +163,7 @@ function getIllegalApiCallAlert({ ip, path, method, reason }) {
     body: `IP: ${ip} | ${method} ${path}\n原因: ${reason}`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -181,7 +181,7 @@ function getIpRegistrationFrequencyAlert({ ipAddress, registrationCount, attempt
     body: `IP: ${ipAddress} | 24h注册${registrationCount}个\n用户名: ${attemptedUsername} | 已拦截`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -199,7 +199,7 @@ function getFrequentPasswordResetAlert({ username, ipAddress, attempts }) {
     body: `用户: ${username} | IP: ${ipAddress}\n尝试次数: ${attempts}次 | 可能遭受攻击`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -217,7 +217,7 @@ function getPasswordResetVerificationFailedAlert({ username, ipAddress, attempts
     body: `用户: ${username} | IP: ${ipAddress}\n错误卡密次数: ${attempts}次`,
     group: '安全告警',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
@@ -235,7 +235,7 @@ function getSystemErrorAlert({ errorMessage, timestamp }) {
     body: `时间: ${timestamp}\n错误: ${shortError}`,
     group: '系统错误',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 

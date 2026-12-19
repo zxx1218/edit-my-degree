@@ -1,5 +1,4 @@
 const jwt = require('jsonwebtoken');
-const axios = require('axios');
 const barkNotifier = require('./bark-notifier');
 
 function initialize(db, jwtSecret) {
@@ -112,7 +111,7 @@ async function handleSendTest(db, req, res) {
   }
 
   try {
-    const response = await axios.post(pushUrl, {
+    const response = await barkNotifier.postBarkPush(pushUrl, {
       title,
       body,
       level: level || process.env.BARK_LEVEL || 'active',
@@ -120,9 +119,6 @@ async function handleSendTest(db, req, res) {
       device_keys: deviceKeys,
       group: group || '测试推送',
       icon: process.env.BARK_ICON || '',
-    }, {
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      timeout: 5000,
     });
 
     const { recordNotificationHistory } = require("./notification-history");
@@ -174,7 +170,7 @@ async function handleSendCustom(db, req, res) {
   }
 
   try {
-    const response = await axios.post(pushUrl, {
+    const response = await barkNotifier.postBarkPush(pushUrl, {
       title,
       body,
       level: level || process.env.BARK_LEVEL || 'active',
@@ -183,9 +179,6 @@ async function handleSendCustom(db, req, res) {
       group: group || process.env.BARK_GROUP || '自定义推送',
       icon: icon || process.env.BARK_ICON || '',
       url: url || process.env.BARK_URL || '',
-    }, {
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      timeout: 5000,
     });
 
     const { recordNotificationHistory } = require("./notification-history");

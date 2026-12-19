@@ -28,6 +28,34 @@ let refreshPromise = null;
 
 const CONFIG_TTL_MS = 60 * 1000;
 
+const BARK_REQUEST_TIMEOUT_MS = 5000;
+const BARK_TIMEOUT_RETRY_COUNT = 1;
+
+/**
+ * 发送 Bark 推送请求，超时后自动重试
+ */
+async function postBarkPush(url, body) {
+  let lastError;
+  for (let attempt = 0; attempt <= BARK_TIMEOUT_RETRY_COUNT; attempt++) {
+    try {
+      return await axios.post(url, body, {
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8'
+        },
+        timeout: BARK_REQUEST_TIMEOUT_MS
+      });
+    } catch (err) {
+      lastError = err;
+      const isTimeout = err.code === 'ECONNABORTED' || err.code === 'ETIMEDOUT';
+      if (!isTimeout || attempt >= BARK_TIMEOUT_RETRY_COUNT) {
+        throw err;
+      }
+      console.warn(`[Bark通知] 请求超时，进行第 ${attempt + 1} 次重试...`);
+    }
+  }
+  throw lastError;
+}
+
 /**
  * 设置数据库连接（用于读取动态配置）
  * @param {Object} dbConnection - 数据库连接或连接池
@@ -242,13 +270,8 @@ async function sendNotification(options) {
     
     console.info(`[Bark通知] 准备发送通知: ${title}`);
     
-    // 发送 POST 请求
-    const response = await axios.post(barkConfig.pushUrl, requestBody, {
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8'
-      },
-      timeout: 5000 // 5秒超时
-    });
+    // 发送 POST 请求（超时自动重试一次）
+    const response = await postBarkPush(barkConfig.pushUrl, requestBody);
     
     console.info('[Bark通知] 通知发送成功:', response.data);
     
@@ -358,5 +381,6 @@ module.exports = {
   getDynamicConfig,
   isDailyReportEnabled,
   getConfig,
-  refreshConfig
+  refreshConfig,
+  postBarkPush
 };

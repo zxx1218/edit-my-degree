@@ -58,7 +58,7 @@ function getDatabaseErrorNotification({ hostname, error, timestamp }) {
     body: `主机: ${hostname}\n错误: ${error}\n时间: ${timestamp}`,
     group: '系统消息',
     level: 'critical',
-    sound: 'bell'
+    sound: 'silence'
   };
 }
 
